@@ -69,6 +69,9 @@ The entire configuration is pinned to a single stable nixpkgs release that is fu
    ```
 
    The first build downloads many packages and can take a long time. When it finishes, you will have your new NixOS + Hyprland desktop.
+8. **Additional configurations:**
+   
+   it is also recommended that you change the initial settings to match your custom user [see customizations](#Customization)
 
 ## Customization
 
@@ -77,7 +80,9 @@ Make your changes before the first build, or at any time afterwards. A rebuild a
 1. **Apps:** `modules/apps.nix` lists the apps that get installed. Comment out any you don't want, for example `kdePackages.kdenlive` becomes `#kdePackages.kdenlive`.
 2. **Developer tools:** `modules/dev.nix` lists the development tools I use. Comment out any you don't need.
 3. **Locale and timezone:** edit `modules/locales.nix` to match your region. Tip: paste the file into an LLM and ask it to adapt it to your locale and timezone.
-4. **Users:** `modules/users.nix` defines the users and admins. Replace every instance of `raed` with your own username to rename the administrator account, and add more users by following the same pattern. If you are unsure, check the [NixOS documentation](https://nixos.org/manual/nixos/stable/) or ask an LLM.
+4. **Users:** `modules/users.nix` defines the users and admins. Replace every instance of `raed` with your own username to rename the administrator account, and add more users by following the same pattern. Additionally, you can adjust permissions for each user—for instance, choosing which users have SSH enabled. Currently, only the main user has SSH enabled. If you are unsure, check the [NixOS documentation](https://nixos.org/manual/nixos/stable/) or ask an LLM. 
+it is also highly recommended that you sign into the guest users(guest1 and guest2) and change the password.
+
 5. **Stage your changes in git.** Flakes only see files tracked by git, so run `git add .` after customizing, before rebuilding.
 
 ## Navigation

@@ -11,10 +11,10 @@
     enable = true;
   };
 
-  #networking.wireless.enable = true;
+  #networking.wireless.enable = true; commented out to prevent clashes with network manager
   nixpkgs.config.allowUnfree = true;
 
-  programs.firejail.enable = true;
+  programs.firejail.enable = true; 
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -23,13 +23,18 @@
     enable = true;
     indicator = true;
   };
-  services.openssh.enable = true;
+  
+  services.openssh= {
+     enable = true;
+     settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+     };
+  };
 
   # ReGreet login greeter
   programs.regreet = {
     enable = true;
-
-    # Install any theme/icon/font packages referenced inside your config.toml
     theme.package = pkgs.adw-gtk3;
     iconTheme.package = pkgs.papirus-icon-theme;
     font.package = pkgs.inter;
