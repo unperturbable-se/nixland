@@ -1,3 +1,5 @@
+
+
 { config, lib, pkgs, ... }:
 
 {
@@ -9,7 +11,7 @@
     enable = true;
   };
 
-  networking.wireless.enable = true;
+  #networking.wireless.enable = true;
   nixpkgs.config.allowUnfree = true;
 
   programs.firejail.enable = true;
