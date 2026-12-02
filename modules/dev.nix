@@ -13,7 +13,9 @@
     firejail
     jq
     oh-my-posh
-    uv
+    inetutils
+    nodejs_26
+    uv 
     rustc
     cargo
     go
