@@ -22,5 +22,7 @@
     brightnessctl 
     pulseaudio
     pavucontrol
+    #not exactly audio but still necessary
+    appimage-run
   ];
 }

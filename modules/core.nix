@@ -31,7 +31,14 @@
         KbdInteractiveAuthentication = false;
      };
   };
+  #appimages
+  programs.appimage = {
 
+	enable = true;
+
+	binfmt = true;
+
+  }; 
   # ReGreet login greeter
   programs.regreet = {
     enable = true;
